@@ -37,10 +37,30 @@ router.post("/send", async (req, res) => {
   }
 });
 
-// TODO: Tambahkan Route LIKE di sini
-// Clue: router.post('/like/:id', async (req, res) => { ... })
+// --- TUGAS 1: IMPLEMENTASI FITUR INTERAKTIF ---
 
-// TODO: Tambahkan Route DISLIKE di sini
-// Clue: Mirip like, tapi yang ditambah kolom dislikes
+// Route LIKE (Menambah nilai kolom likes +1) [cite: 197]
+router.post('/like/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    await db.query("UPDATE menfess SET likes = likes + 1 WHERE id = ?", [id]);
+    res.redirect("/"); // Redirect kembali ke halaman utama [cite: 199]
+  } catch (err) {
+    console.error(err);
+    res.redirect("/");
+  }
+});
+
+// Route DISLIKE (Menambah nilai kolom dislikes +1) [cite: 198]
+router.post('/dislike/:id', async (req, res) => {
+  try {
+    const { id } = req.params;
+    await db.query("UPDATE menfess SET dislikes = dislikes + 1 WHERE id = ?", [id]);
+    res.redirect("/"); // Redirect kembali ke halaman utama [cite: 199]
+  } catch (err) {
+    console.error(err);
+    res.redirect("/");
+  }
+});
 
 module.exports = router;

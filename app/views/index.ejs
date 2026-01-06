@@ -43,10 +43,9 @@
         minute:'2-digit'}); %>
 
         <div
-          class="<%= msg.color %> p-6 rounded-2xl border border-black/5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300 flex flex-col h-full relative cursor-pointer group"
-          onclick="openModal(`<%= msg.sender %>`, `<%= msg.content %>`, `<%= msg.color %>`, `<%= timeStr %>`)"
+          class="<%= msg.color %> p-6 rounded-2xl border border-black/5 shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300 flex flex-col h-full relative group"
         >
-          <div class="flex-grow">
+          <div class="flex-grow cursor-pointer" onclick="openModal(`<%= msg.sender %>`, `<%= msg.content %>`, `<%= msg.color %>`, `<%= timeStr %>`)">
             <p
               class="text-slate-800 text-lg font-medium leading-relaxed whitespace-pre-wrap mb-2"
             >
@@ -62,12 +61,30 @@
           </div>
 
           <div
-            class="mt-4 pt-4 border-t border-black/5 flex justify-between items-center text-xs text-slate-500"
+            class="mt-4 pt-4 border-t border-black/5 flex flex-col gap-3"
           >
-            <span class="font-bold text-slate-700 truncate max-w-[120px]"
-              >From: <%= msg.sender %></span
-            >
-            <span><%= timeStr %></span>
+            <div class="flex justify-between items-center text-xs text-slate-500">
+                <span class="font-bold text-slate-700 truncate max-w-[120px]"
+                  >From: <%= msg.sender %></span
+                >
+                <span><%= timeStr %></span>
+            </div>
+
+            <div class="flex justify-end items-center gap-4">
+                <form action="/like/<%= msg.id %>" method="POST">
+                    <button type="submit" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/5 hover:bg-green-100 hover:text-green-600 transition duration-200 text-slate-600">
+                        <span class="text-sm">👍</span>
+                        <span class="text-xs font-bold"><%= msg.likes || 0 %></span>
+                    </button>
+                </form>
+
+                <form action="/dislike/<%= msg.id %>" method="POST">
+                    <button type="submit" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/5 hover:bg-red-100 hover:text-red-600 transition duration-200 text-slate-600">
+                        <span class="text-sm">👎</span>
+                        <span class="text-xs font-bold"><%= msg.dislikes || 0 %></span>
+                    </button>
+                </form>
+            </div>
           </div>
         </div>
         <% }) %>
